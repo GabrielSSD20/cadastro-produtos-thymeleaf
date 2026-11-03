@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f9;color:#202938;font-family:Arial,Helvetica,sans-serif}
+.container{width:min(100% - 36px,980px);margin:48px auto}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:28px}
+.etiqueta{color:#5271d8;font-size:12px;font-weight:700;letter-spacing:1.5px}
+h1{margin:8px 0;font-size:clamp(27px,5vw,36px)}
+.topo p,.vazio p{margin:0;color:#687386;line-height:1.5}
+.painel,.resumo{padding:26px;background:#fff;border:1px solid #e4e8f0;border-radius:14px;box-shadow:0 8px 24px rgba(25,39,70,.05)}
+.campo{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+label{font-size:14px;font-weight:700}
+input,select{width:100%;min-height:46px;padding:11px 13px;border:1px solid #d7dce6;border-radius:8px;background:#fff;color:#202938;font:inherit}
+input:focus,select:focus{outline:2px solid #cbd6ff;border-color:#5271d8}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.botao,.link-topo{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:10px 17px;border:0;border-radius:8px;background:#4565d8;color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+.botao:hover,.link-topo:hover{background:#3452bf}
+.botao-secundario{background:#e9edf7;color:#34415b}
+.botao-secundario:hover{background:#dce3f3}
+.erro{color:#c0392b;font-size:13px}
+.resumo{margin-bottom:18px}
+.resumo-numero{display:block;color:#4565d8;font-size:30px;font-weight:700}
+.resumo-texto{color:#687386;font-size:14px}
+.busca{display:flex;gap:10px;margin-bottom:18px}
+.busca input{flex:1}
+.tabela-painel{padding:0;overflow:hidden}
+.tabela-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:16px 18px;border-bottom:1px solid #edf0f5;white-space:nowrap}
+th{background:#f8f9fc;color:#596579;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.nome-produto{font-weight:700}
+.categoria{display:inline-block;padding:5px 9px;border-radius:20px;background:#edf1ff;color:#4565d8;font-size:12px;font-weight:700}
+.remover{color:#c0392b;font-size:13px;font-weight:700;text-decoration:none}
+.mensagem{margin-bottom:18px;padding:13px 16px;border-radius:8px;background:#e8f7ed;color:#247443}
+.vazio{padding:36px 24px;text-align:center}
+.vazio h2{margin-top:0}
+.vazio .link-topo{margin-top:18px}
+@media(max-width:620px){.container{margin:28px auto}.topo{align-items:flex-start;flex-direction:column}.grade{grid-template-columns:1fr;gap:0}.busca{flex-wrap:wrap}.busca input{flex-basis:100%}.painel{padding:20px}.tabela-painel{padding:0}}

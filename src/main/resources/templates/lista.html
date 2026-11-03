@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produtos cadastrados</title><link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="container">
+<header class="topo"><div><span class="etiqueta">CATÁLOGO</span><h1>Produtos cadastrados</h1><p>Consulte, filtre e organize os produtos do seu estoque.</p></div><a class="botao" th:href="@{/cadastrar}">+ Novo produto</a></header>
+<div class="mensagem" th:if="${mensagem}" th:text="${mensagem}"></div>
+<section class="resumo"><span class="resumo-numero" th:text="${totalProdutos}">0</span><span class="resumo-texto">produto(s) cadastrado(s)</span></section>
+<form class="busca" th:action="@{/lista}" method="get"><input type="search" name="busca" th:value="${busca}" placeholder="Buscar por nome ou categoria"><button class="botao" type="submit">Buscar</button><a class="botao botao-secundario" th:href="@{/lista}">Limpar</a></form>
+<section class="painel tabela-painel">
+<div class="vazio" th:if="${#lists.isEmpty(produtos)}"><h2>Nenhum produto encontrado</h2><p>Cadastre um produto ou tente outro termo de busca.</p><a class="link-topo" th:href="@{/cadastrar}">Cadastrar produto</a></div>
+<div class="tabela-scroll" th:unless="${#lists.isEmpty(produtos)}">
+<table><thead><tr><th>Nome</th><th>Preço</th><th>Categoria</th><th>Estoque</th><th>Ações</th></tr></thead>
+<tbody><tr th:each="produto : ${produtos}">
+<td class="nome-produto" th:text="${produto.nome}">Produto</td>
+<td th:text="${'R$ ' + #numbers.formatDecimal(produto.preco, 1, 2, 'COMMA')}">R$ 0,00</td>
+<td><span class="categoria" th:text="${produto.categoria}">Categoria</span></td>
+<td th:text="${produto.estoque}">0</td>
+<td><a class="remover" th:href="@{/remover/{id}(id=${produto.id})}" onclick="return confirm('Deseja realmente remover este produto?')">Remover</a></td>
+</tr></tbody></table>
+</div>
+</section>
+</main>
+</body>
+</html>
